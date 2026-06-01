@@ -1,0 +1,148 @@
+name: Suncast
+options:
+  bundleIdPrefix: com.duolaameng
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: H7DV8ZSZGB
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: NO
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+
+targets:
+  Suncast:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - sdk: CoreLocation.framework
+      - sdk: StoreKit.framework
+      - sdk: MapKit.framework
+      - sdk: AVFoundation.framework
+      - sdk: CoreMotion.framework
+      - sdk: WidgetKit.framework
+      - target: SuncastWidget
+    entitlements:
+      path: Suncast.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.duolaameng.suncast
+    info:
+      path: Suncast/Info.plist
+      properties:
+        CFBundleDisplayName: Suncast
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        CFBundleIcons:
+          CFBundleAlternateIcons:
+            AltDusk: { CFBundleIconFiles: [AltDusk], UIPrerenderedIcon: false }
+            AltDawn: { CFBundleIconFiles: [AltDawn], UIPrerenderedIcon: false }
+            AltDay: { CFBundleIconFiles: [AltDay], UIPrerenderedIcon: false }
+            AltNight: { CFBundleIconFiles: [AltNight], UIPrerenderedIcon: false }
+            AltMono: { CFBundleIconFiles: [AltMono], UIPrerenderedIcon: false }
+        NSLocationWhenInUseUsageDescription: "Suncast uses your location to calculate the sun and moon positions, golden hour and sunrise/sunset times for where you are. Your location stays on device."
+        NSCameraUsageDescription: "Suncast uses the camera to show where the sun and moon are in the sky around you (augmented reality view)."
+        NSMotionUsageDescription: "Suncast uses motion and compass data to point to the sun and moon position in the live camera view."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duolaameng.suncast
+        PRODUCT_NAME: Suncast
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Suncast.entitlements
+
+  SuncastWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Widget
+      - path: Sources/Shared/SunShared.swift
+      - path: Sources/Core/SharedStore.swift
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: SuncastWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.duolaameng.suncast
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Suncast
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duolaameng.suncast.widget
+        PRODUCT_NAME: SuncastWidget
+        CODE_SIGN_ENTITLEMENTS: SuncastWidget.entitlements
+
+  SuncastTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests
+      - path: Resources/Suncast.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Suncast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duolaameng.suncast.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  SuncastUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Suncast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duolaameng.suncast.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Suncast:
+    build:
+      targets:
+        Suncast: all
+        SuncastTests: [test]
+        SuncastUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Resources/Suncast.storekit
+    test:
+      storeKitConfiguration: Resources/Suncast.storekit
+      targets:
+        - SuncastTests
+        - SuncastUITests

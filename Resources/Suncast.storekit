@@ -1,0 +1,24 @@
+{
+  "identifier" : "SUNCAST_STOREKIT",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "7.99",
+      "familyShareable" : false,
+      "internalID" : "SUNCASTPRO01",
+      "localizations" : [
+        {
+          "description" : "Live AR sky, sun-path map, moon planner and unlimited saved places.",
+          "displayName" : "Suncast Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.duolaameng.suncast.pro",
+      "referenceName" : "Suncast Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_compatibilityTimeRate" : 1 },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}
